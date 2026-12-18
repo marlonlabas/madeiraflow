@@ -1,0 +1,25 @@
+# Compilação do .NET
+bin/
+obj/
+
+# Editor
+.vs/
+.vscode/
+*.user
+
+# Testes e cobertura
+TestResults/
+coverage*/
+coveragereport/
+
+# Segredos e logs
+.env
+*.log
+
+# Bancos locais do SQL Server
+*.mdf
+*.ldf
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
