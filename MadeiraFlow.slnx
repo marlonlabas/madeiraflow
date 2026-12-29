@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MadeiraFlow.Api/MadeiraFlow.Api.csproj" />
+    <Project Path="src/MadeiraFlow.Application/MadeiraFlow.Application.csproj" />
+    <Project Path="src/MadeiraFlow.Domain/MadeiraFlow.Domain.csproj" />
+    <Project Path="src/MadeiraFlow.Infrastructure/MadeiraFlow.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MadeiraFlow.UnitTests/MadeiraFlow.UnitTests.csproj" />
+  </Folder>
+</Solution>
