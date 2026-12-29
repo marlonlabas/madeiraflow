@@ -9,7 +9,7 @@ public class MaterialTests
     public void Baixar_QuantidadeDentroDoEstoque_ReduzirEstoque()
     {
         // Arrange
-        var material = new MaterialTests ("Pinus", "m²", 10m);
+        var material = new Material("Pinus", "m²", 10m);
         // Act
         material.Baixar(3m);
         //Assert 
