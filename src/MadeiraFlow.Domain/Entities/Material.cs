@@ -23,4 +23,11 @@ public class Material
         
         Estoque -= quantidade;
     }
+    public void DarEntrada(decimal quantidade)
+    {
+        if(quantidade <= 0)
+            throw new ArgumentOutOfRangeException(nameof(quantidade), "A quantidade deve ser maior que zero");
+  
+        Estoque += quantidade;
+    }
 }
