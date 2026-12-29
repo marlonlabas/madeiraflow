@@ -22,7 +22,7 @@ public class MaterialTests
         //Arrange
         var material = new Material("Pinus", "m²", 2m);
         //Act e Assert
-        Assert.Throws<InvalidOperationException>(()=> material.Baixar(5m));
+        Assert.Throws<InvalidOperationException>(() => material.Baixar(5m));
         Assert.Equal(2m, material.Estoque);
     }
 
@@ -35,7 +35,18 @@ public class MaterialTests
         //Arrange
         var material = new Material("Pinus", "m²", 10m);
         //Act e Assert
-        Assert.Throws<ArgumentOutOfRangeException>(()=> material.Baixar((decimal)quantidade));
+        Assert.Throws<ArgumentOutOfRangeException>(() => material.Baixar((decimal)quantidade));
         Assert.Equal(10m, material.Estoque);
+    }
+
+    [Fact]
+    public void DarEntrada_QuantidadePositiva_AumentaEstoque()
+    {
+        // Arrange
+        var material = new Material("Pinus", "m²", 10m);
+        // Act
+        material.DarEntrada(4m);
+        // Assert
+        Assert.Equal(14m, material.Estoque);
     }
 }
