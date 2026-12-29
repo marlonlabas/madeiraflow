@@ -21,7 +21,6 @@ public class Material
         if(Estoque < quantidade)
             throw new InvalidOperationException("Estoque insuficiente");
         
-        else
-            Estoque -= quantidade;
+        Estoque -= quantidade;
     }
 }
