@@ -13,21 +13,25 @@ public class Material
         Estoque = estoque;
     }
 
+    private static void ValidarQuantidade(decimal quantidade)
+    {
+        if (quantidade <= 0)
+            throw new ArgumentOutOfRangeException(nameof(quantidade), "A quantidade deve ser maior que zero");
+    }
+
     public void Baixar(decimal quantidade)
     {
-        if(quantidade <= 0)
-            throw new ArgumentOutOfRangeException(nameof(quantidade), "A quantidade deve ser maior que zero");
+        ValidarQuantidade(quantidade);
 
-        if(Estoque < quantidade)
+        if (Estoque < quantidade)
             throw new InvalidOperationException("Estoque insuficiente");
-        
+
         Estoque -= quantidade;
     }
     public void DarEntrada(decimal quantidade)
     {
-        if(quantidade <= 0)
-            throw new ArgumentOutOfRangeException(nameof(quantidade), "A quantidade deve ser maior que zero");
-  
+        ValidarQuantidade(quantidade);
+
         Estoque += quantidade;
     }
 }
