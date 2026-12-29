@@ -49,4 +49,17 @@ public class MaterialTests
         // Assert
         Assert.Equal(14m, material.Estoque);
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(-2.5)]
+    public void DarEntrada_QuantidadeZeroOuNegativa_LancaExcecao(double quantidade)
+    {
+        // Arrange
+        var material = new Material("Pinus", "m²", 10m);
+        // Act and Assert
+        Assert.Throws<ArgumentOutOfRangeException>(() => material.DarEntrada((decimal)quantidade));
+        Assert.Equal(10m, material.Estoque);
+    }
 }
