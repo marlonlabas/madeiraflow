@@ -15,6 +15,13 @@ public class Material
 
     public void Baixar(decimal quantidade)
     {
-        Estoque -= quantidade;
+        if(quantidade <= 0)
+            throw new ArgumentOutOfRangeException(nameof(quantidade), "A quantidade deve ser maior que zero");
+
+        if(Estoque < quantidade)
+            throw new InvalidOperationException("Estoque insuficiente");
+        
+        else
+            Estoque -= quantidade;
     }
 }

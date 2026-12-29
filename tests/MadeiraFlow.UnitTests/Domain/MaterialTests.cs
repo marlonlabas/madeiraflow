@@ -17,7 +17,7 @@ public class MaterialTests
     }
 
     [Fact]
-    public void Baixar_QuantidadeMaiorQueEstoque_LancaEscecaoEMantemEstoque()
+    public void Baixar_QuantidadeMaiorQueEstoque_LancaExcecaoEMantemEstoque()
     {
         //Arrange
         var material = new Material("Pinus", "m²", 2m);
