@@ -25,4 +25,17 @@ public class MaterialTests
         Assert.Throws<InvalidOperationException>(()=> material.Baixar(5m));
         Assert.Equal(2m, material.Estoque);
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(-2.5)]
+    public void Baixar_QuantidadeZeroOuNegativa_LancaExcecao(double quantidade)
+    {
+        //Arrange
+        var material = new Material("Pinus", "m²", 10m);
+        //Act e Assert
+        Assert.Throws<ArgumentOutOfRangeException>(()=> material.Baixar((decimal)quantidade));
+        Assert.Equal(10m, material.Estoque);
+    }
 }
